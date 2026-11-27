@@ -1,0 +1,56 @@
+{
+  "name": "desklink",
+  "productName": "DeskLink",
+  "version": "0.1.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "build": "esbuild ui.jsx --bundle --minify --outfile=dist/ui.js",
+    "start": "npm run build && electron .",
+    "build:win": "npm run build && electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "electron-updater": "^6.8.11",
+    "lucide-react": "^1.81.0",
+    "motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2"
+  },
+  "author": "DeskLink",
+  "description": "局域网设备发现与远程桌面",
+  "build": {
+    "appId": "com.desklink.desktop",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**",
+      "index.html",
+      "styles.css",
+      "*.cjs",
+      "desklink.ico"
+    ],
+    "win": {
+      "target": "nsis",
+      "signExecutable": false,
+      "icon": "desklink.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "MostimaJK",
+        "repo": "DeskLink"
+      }
+    ]
+  }
+}
