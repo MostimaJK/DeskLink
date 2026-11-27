@@ -1,0 +1,30 @@
+name: Windows release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check release version
+        shell: pwsh
+        run: |
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          if ("v$version" -ne $env:GITHUB_REF_NAME) { throw "Tag must match package version" }
+      - run: npm run build:win
+      - name: Publish installer and updater metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $assets = Get-ChildItem release -File | Where-Object { $_.Name -match '(\.exe|\.blockmap|latest\.yml)$' }
+          if ($assets.Count -ne 3) { throw "Expected installer, blockmap and latest.yml" }
+          gh release create $env:GITHUB_REF_NAME @($assets.FullName) --verify-tag --generate-notes
