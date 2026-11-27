@@ -51,6 +51,7 @@
         "owner": "MostimaJK",
         "repo": "DeskLink"
       }
-    ]
+    ],
+    "artifactName": "DeskLink-Setup-${version}.${ext}"
   }
 }
